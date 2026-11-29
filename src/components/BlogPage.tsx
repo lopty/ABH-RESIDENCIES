@@ -122,7 +122,7 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
           summary: p.summary,
           content: p.content.join("\n\n"),
           isFromDB: false,
-          author: "Pranav Chaudhary",
+          author: p.author || "Pranav Chaudhary",
           relatedLinks: p.relatedLinks || [],
         }));
 
@@ -155,10 +155,21 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
     const SITE = "https://residenceabudhabi.com";
     const schemaId = "blog-post-schema";
     if (!activePost) {
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (canonical) canonical.href = SITE + "/blog";
       document.getElementById(schemaId)?.remove();
       return;
     }
     document.title = `${activePost.title} | AD Residences`;
+    const articleCanonical = SITE + '/blog/' + activePost.slug;
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+    canonical.href = articleCanonical;
+    for (const [property, content] of [['og:url', articleCanonical], ['og:title', activePost.title + ' | AD Residences'], ['og:description', activePost.summary]]) {
+      let tag = document.querySelector<HTMLMetaElement>('meta[property="' + property + '"]');
+      if (!tag) { tag = document.createElement('meta'); tag.setAttribute('property', property); document.head.appendChild(tag); }
+      tag.content = content;
+    }
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", activePost.summary);
 
@@ -176,7 +187,7 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
       description: activePost.summary,
       image: activePost.image,
       author: {
-        "@type": "Person",
+        "@type": activePost.author === "AD Residences editorial" ? "Organization" : "Person",
         name: activePost.author || "Pranav Chaudhary",
         worksFor: { "@id": `${SITE}/#organization` },
       },

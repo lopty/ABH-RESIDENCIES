@@ -1,4 +1,7 @@
+import israCencePosts from './israCencePosts.json';
+
 export interface BlogPost {
+  author?: string;
   slug: string;
   title: string;
   category: "Market News" | "Investment Guides" | "Area Profiles" | "Off Plan" | "Buyer Guides";
@@ -11,6 +14,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...(israCencePosts as BlogPost[]),
   // --- alReemPosts ---
 {
     slug: "al-reem-island-property-prices-2026",
