@@ -222,8 +222,8 @@ export default function App() {
 
     // ── Per-route SEO data ─────────────────────────────────────────────────
     if (path === "/") {
-      title = "Al Maryah Island Property Advisory in Abu Dhabi | AD Residences";
-      description = "AD Residences is an Abu Dhabi property advisory helping buyers compare Al Maryah Island's branded, ready and off-plan homes. Explore projects and enquire.";
+      title = "Abu Dhabi Property Advisory & Branded Residences | AD Residences";
+      description = "AD Residences is a founder-led Abu Dhabi property advisory helping buyers compare branded, ready and off-plan homes, with a focus on Al Maryah Island. Enquire.";
       keywords = "luxury real estate Abu Dhabi, Jumeirah Residences Al Maryah Island, off-plan property Abu Dhabi 2026, Golden Visa property UAE, branded residences Abu Dhabi, buy apartment Abu Dhabi";
       schemas = [{
         "@context": "https://schema.org",
@@ -725,17 +725,17 @@ export default function App() {
               {/* Hero macro context: central entity, attributes, search intent */}
               <div className="absolute bottom-0 left-0 right-0 z-20">
                 <div className="px-6 sm:px-10 pb-5 text-white">
-                  <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#C9A96E]">AD Residences Advisory · Al Maryah Island, Abu Dhabi</p>
-                  <h1 className="mt-2 max-w-3xl font-serif text-2xl sm:text-4xl font-light leading-tight text-white">Compare Branded, Ready and Off-Plan Property on Al Maryah Island</h1>
-                  <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/90">Al Maryah Island is Abu Dhabi&apos;s financial free zone around ADGM, offering freehold apartments for international buyers. AD Residences helps buyers compare its four residential developments by brand and purchase status: <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Jumeirah Residences</a> by Emirates Developments and <a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">W Residences</a> by Taraf are branded off-plan options, <a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista</a> by Reportage Properties is completed and ready, and <a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista 2</a> is the newer off-plan phase.</p>
+                  <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#C9A96E]">AD RESIDENCES ADVISORY · ABU DHABI, UAE</p>
+                  <h1 className="mt-2 max-w-3xl font-serif text-2xl sm:text-4xl font-light leading-tight text-white">Abu Dhabi Property Advisory: Branded, Ready and Off-Plan Residences</h1>
+                  <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/90">AD Residences is a founder-led property advisory in Abu Dhabi, helping buyers compare branded, ready and off-plan residences across the emirate&apos;s freehold islands, with a specialisation in Al Maryah Island near ADGM. Its featured developments are <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Jumeirah Residences</a> by Emirates Developments and <a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">W Residences</a> by Taraf, both branded and off-plan, <a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista</a> by Reportage Properties, completed and ready, and <a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista 2</a>, the newer off-plan phase.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-white/20">
                   <a
-                    href="/buy-property-al-maryah-island"
-                    onClick={(e) => { e.preventDefault(); navigate("/buy-property-al-maryah-island"); }}
+                    href="/projects"
+                    onClick={(e) => { e.preventDefault(); navigate("/projects"); }}
                     className="flex items-center justify-between py-5 px-6 sm:px-10 bg-transparent text-white font-semibold text-xs tracking-[0.25em] uppercase hover:bg-white hover:text-gray-900 transition-colors cursor-pointer border-r border-white/10"
                   >
-                    <span>EXPLORE AL MARYAH ISLAND PROPERTIES</span>
+                    <span>EXPLORE ABU DHABI PROPERTIES</span>
                     <ChevronRight size={16} />
                   </a>
                   <a
@@ -1116,7 +1116,7 @@ export default function App() {
                   <div className="md:col-span-8">
                     <span className="text-xs font-semibold text-[#C9A96E] tracking-[0.4em] uppercase block mb-2">FOUNDER AND LEAD ADVISER</span>
                     <h2 className="font-serif text-3xl sm:text-5xl font-light text-slate-900">The Adviser Behind AD Residences</h2>
-                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-700">AD Residences is led by founder and lead adviser Pranav Chaudhary. Based in Abu Dhabi, Pranav focuses on selected residential developments, with particular attention to Al Maryah Island and the ADGM area. The advisory helps buyers review project information and identify properties suited to their stated requirements.</p>
+                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-700">AD Residences is led by founder and lead adviser Pranav Chaudhary. Based in Abu Dhabi, Pranav focuses on selected residential developments across Abu Dhabi, with particular attention to Al Maryah Island and the ADGM area. The advisory helps buyers review project information and identify properties suited to their stated requirements.</p>
                     <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} className="mt-6 inline-block text-xs font-bold tracking-widest uppercase text-[#1C2B4A] hover:text-[#C9A96E] border-b border-[#C9A96E] pb-0.5">Meet Pranav and learn about AD Residences</a>
                   </div>
                 </div>
