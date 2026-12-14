@@ -702,7 +702,7 @@ export default function App() {
         {currentPath !== "/admin" && currentPath === "/" && (
           <div>
             {/* 1. Hero */}
-            <h1 className="sr-only">Al Maryah Island Property Advisory in Abu Dhabi</h1>
+            <h1 className="sr-only">Al Maryah Island Property Advisory: Branded, Ready and Off-Plan Homes in Abu Dhabi</h1>
             <section className="relative h-screen overflow-hidden">
               {/* Background photo: top anchored, never crops the dome */}
               <img
@@ -727,7 +727,7 @@ export default function App() {
               <div className="absolute bottom-0 left-0 right-0 z-20">
                 <div className="px-6 sm:px-10 pb-5 text-white">
                   <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#C9A96E]">AD Residences Advisory · Al Maryah Island, Abu Dhabi</p>
-                  <p className="mt-2 max-w-2xl text-sm sm:text-base text-white/90">AD Residences helps buyers evaluate selected Al Maryah Island developments near ADGM, from branded off-plan residences to completed apartments and newer residential phases.</p>
+                  <p className="mt-2 max-w-2xl text-sm sm:text-base text-white/90">AD Residences advises buyers on four Al Maryah Island developments near ADGM in Abu Dhabi. Jumeirah Residences by Emirates Developments and W Residences by Taraf are branded off-plan projects. Al Maryah Vista by Reportage Properties is completed and ready, while Al Maryah Vista 2 is its newer off-plan phase.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-white/20">
                   <a
