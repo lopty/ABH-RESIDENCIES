@@ -702,7 +702,6 @@ export default function App() {
         {currentPath !== "/admin" && currentPath === "/" && (
           <div>
             {/* 1. Hero */}
-            <h1 className="sr-only">Al Maryah Island Property Advisory: Branded, Ready and Off-Plan Homes in Abu Dhabi</h1>
             <section className="relative h-screen overflow-hidden">
               {/* Background photo: top anchored, never crops the dome */}
               <img
@@ -727,7 +726,8 @@ export default function App() {
               <div className="absolute bottom-0 left-0 right-0 z-20">
                 <div className="px-6 sm:px-10 pb-5 text-white">
                   <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#C9A96E]">AD Residences Advisory · Al Maryah Island, Abu Dhabi</p>
-                  <p className="mt-2 max-w-2xl text-sm sm:text-base text-white/90">AD Residences advises buyers on four Al Maryah Island developments near ADGM in Abu Dhabi. Jumeirah Residences by Emirates Developments and W Residences by Taraf are branded off-plan projects. Al Maryah Vista by Reportage Properties is completed and ready, while Al Maryah Vista 2 is its newer off-plan phase.</p>
+                  <h1 className="mt-2 max-w-3xl font-serif text-2xl sm:text-4xl font-light leading-tight text-white">Compare Branded, Ready and Off-Plan Property on Al Maryah Island</h1>
+                  <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/90">Al Maryah Island is Abu Dhabi&apos;s financial free zone around ADGM, offering freehold apartments for international buyers. AD Residences helps buyers compare its four residential developments by brand and purchase status: <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Jumeirah Residences</a> by Emirates Developments and <a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">W Residences</a> by Taraf are branded off-plan options, <a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista</a> by Reportage Properties is completed and ready, and <a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista 2</a> is the newer off-plan phase.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-white/20">
                   <a
@@ -743,7 +743,7 @@ export default function App() {
                     onClick={(e) => { e.preventDefault(); navigate("/contact"); }}
                     className="flex items-center justify-between py-5 px-6 sm:px-10 bg-[#1C2B4A]/90 text-white font-semibold text-xs tracking-[0.25em] uppercase hover:bg-[#131E33] transition-colors cursor-pointer"
                   >
-                    <span>ENQUIRE: BRANDED &amp; READY HOMES NEAR ADGM</span>
+                    <span>REQUEST A PROPERTY CONSULTATION</span>
                     <ArrowRight size={16} className="text-[#C9A96E]" />
                   </a>
                 </div>
@@ -1000,6 +1000,52 @@ export default function App() {
               </div>
             </section>
 
+            {/* 5b. EAV comparison module */}
+            <section className="py-20 bg-[#101828]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span className="text-xs font-semibold text-[#C9A96E] tracking-[0.4em] uppercase block mb-2">DEVELOPER AND PURCHASE STATUS</span>
+                <h2 className="font-serif text-3xl sm:text-5xl font-light text-white">Al Maryah Island Developments Compared by Developer and Status</h2>
+                <div className="mt-10 overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-left text-sm">
+                    <thead>
+                      <tr className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#C9A96E]">
+                        <th className="pb-4 pr-4">Project</th>
+                        <th className="pb-4 pr-4">Developer</th>
+                        <th className="pb-4 pr-4">Status</th>
+                        <th className="pb-4">Category</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="font-semibold text-white hover:text-[#C9A96E]">Jumeirah Residences</a></td>
+                        <td className="py-4 pr-4 text-white/80">Emirates Developments</td>
+                        <td className="py-4 pr-4 text-white/80">Off-plan</td>
+                        <td className="py-4 text-white/80">Branded residence</td>
+                      </tr>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="font-semibold text-white hover:text-[#C9A96E]">W Residences</a></td>
+                        <td className="py-4 pr-4 text-white/80">Taraf</td>
+                        <td className="py-4 pr-4 text-white/80">Off-plan</td>
+                        <td className="py-4 text-white/80">Branded residence</td>
+                      </tr>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="font-semibold text-white hover:text-[#C9A96E]">Al Maryah Vista</a></td>
+                        <td className="py-4 pr-4 text-white/80">Reportage Properties</td>
+                        <td className="py-4 pr-4 text-white/80">Completed and ready</td>
+                        <td className="py-4 text-white/80">Residential development</td>
+                      </tr>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="font-semibold text-white hover:text-[#C9A96E]">Al Maryah Vista 2</a></td>
+                        <td className="py-4 pr-4 text-white/80">Reportage Properties</td>
+                        <td className="py-4 pr-4 text-white/80">Off-plan</td>
+                        <td className="py-4 text-white/80">Residential development</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
             {/* 6. Editorial About block */}
             <section className="py-24 bg-white border-t border-[#EAE6DF]/40">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1056,6 +1102,23 @@ export default function App() {
                 <div className="space-y-0.5">
                   <cite className="not-italic text-[10px] font-bold tracking-widest uppercase text-slate-900 font-sans block">Sovereign Asset Trustee</cite>
                   <span className="text-[9px] text-[#C9A96E] uppercase tracking-wider block font-sans">GENEVA, SWITZERLAND</span>
+                </div>
+              </div>
+            </section>
+
+            {/* 7b. Founder source context */}
+            <section className="py-20 bg-[#F8F6F2] border-t border-[#EAE6DF]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                  <div className="md:col-span-4">
+                    <img src="/pranav-portrait.png" alt="Pranav Chaudhary, Founder of AD Residences in Abu Dhabi" className="w-full max-w-sm aspect-[4/5] object-cover border border-[#EAE6DF]" />
+                  </div>
+                  <div className="md:col-span-8">
+                    <span className="text-xs font-semibold text-[#C9A96E] tracking-[0.4em] uppercase block mb-2">FOUNDER AND LEAD ADVISER</span>
+                    <h2 className="font-serif text-3xl sm:text-5xl font-light text-slate-900">The Adviser Behind AD Residences</h2>
+                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-700">AD Residences is led by founder and lead adviser Pranav Chaudhary. Based in Abu Dhabi, Pranav focuses on selected residential developments, with particular attention to Al Maryah Island and the ADGM area. The advisory helps buyers review project information and identify properties suited to their stated requirements.</p>
+                    <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} className="mt-6 inline-block text-xs font-bold tracking-widest uppercase text-[#1C2B4A] hover:text-[#C9A96E] border-b border-[#C9A96E] pb-0.5">Meet Pranav and learn about AD Residences</a>
+                  </div>
                 </div>
               </div>
             </section>
