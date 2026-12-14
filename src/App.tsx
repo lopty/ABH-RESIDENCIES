@@ -723,23 +723,29 @@ export default function App() {
                 />
               </div>
 
-              {/* CTA buttons pinned to bottom */}
+              {/* Hero macro context: central entity, attributes, search intent */}
               <div className="absolute bottom-0 left-0 right-0 z-20">
+                <div className="px-6 sm:px-10 pb-5 text-white">
+                  <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#C9A96E]">AD Residences Advisory · Al Maryah Island, Abu Dhabi</p>
+                  <p className="mt-2 max-w-2xl text-sm sm:text-base text-white/90">Branded and ready homes for sale on Al Maryah Island near ADGM, including Jumeirah Residences, W Residences, Al Maryah Vista and Vista 2 off-plan residences.</p>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-white/20">
-                  <button
-                    onClick={() => navigate("/buy")}
+                  <a
+                    href="/buy-property-al-maryah-island"
+                    onClick={(e) => { e.preventDefault(); navigate("/buy-property-al-maryah-island"); }}
                     className="flex items-center justify-between py-5 px-6 sm:px-10 bg-transparent text-white font-semibold text-xs tracking-[0.25em] uppercase hover:bg-white hover:text-gray-900 transition-colors cursor-pointer border-r border-white/10"
                   >
-                    <span>DISCOVER HOLDINGS</span>
+                    <span>AL MARYAH ISLAND HOMES FOR SALE</span>
                     <ChevronRight size={16} />
-                  </button>
-                  <button
-                    onClick={() => navigate("/contact")}
+                  </a>
+                  <a
+                    href="/contact"
+                    onClick={(e) => { e.preventDefault(); navigate("/contact"); }}
                     className="flex items-center justify-between py-5 px-6 sm:px-10 bg-[#1C2B4A]/90 text-white font-semibold text-xs tracking-[0.25em] uppercase hover:bg-[#131E33] transition-colors cursor-pointer"
                   >
-                    <span>VIP SPECIFICATION SUBMIT</span>
+                    <span>ENQUIRE: BRANDED &amp; READY HOMES NEAR ADGM</span>
                     <ArrowRight size={16} className="text-[#C9A96E]" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </section>
