@@ -222,8 +222,8 @@ export default function App() {
 
     // ── Per-route SEO data ─────────────────────────────────────────────────
     if (path === "/") {
-      title = "Al Maryah Island Homes for Sale | AD Residences Advisory Abu Dhabi";
-      description = "Branded and ready homes for sale on Al Maryah Island, Abu Dhabi, near ADGM. Compare Jumeirah, W Residences and Al Maryah Vista with AD Residences. Enquire.";
+      title = "Al Maryah Island Property Advisory in Abu Dhabi | AD Residences";
+      description = "AD Residences is an Abu Dhabi property advisory helping buyers compare Al Maryah Island's branded, ready and off-plan homes. Explore projects and enquire.";
       keywords = "luxury real estate Abu Dhabi, Jumeirah Residences Al Maryah Island, off-plan property Abu Dhabi 2026, Golden Visa property UAE, branded residences Abu Dhabi, buy apartment Abu Dhabi";
       schemas = [{
         "@context": "https://schema.org",
@@ -702,7 +702,7 @@ export default function App() {
         {currentPath !== "/admin" && currentPath === "/" && (
           <div>
             {/* 1. Hero */}
-            <h1 className="sr-only">Al Maryah Island Homes for Sale: Branded and Ready Residences in Abu Dhabi</h1>
+            <h1 className="sr-only">Al Maryah Island Property Advisory in Abu Dhabi</h1>
             <section className="relative h-screen overflow-hidden">
               {/* Background photo: top anchored, never crops the dome */}
               <img
@@ -727,7 +727,7 @@ export default function App() {
               <div className="absolute bottom-0 left-0 right-0 z-20">
                 <div className="px-6 sm:px-10 pb-5 text-white">
                   <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#C9A96E]">AD Residences Advisory · Al Maryah Island, Abu Dhabi</p>
-                  <p className="mt-2 max-w-2xl text-sm sm:text-base text-white/90">Branded and ready homes for sale on Al Maryah Island near ADGM, including Jumeirah Residences, W Residences, Al Maryah Vista and Vista 2 off-plan residences.</p>
+                  <p className="mt-2 max-w-2xl text-sm sm:text-base text-white/90">AD Residences helps buyers evaluate selected Al Maryah Island developments near ADGM, from branded off-plan residences to completed apartments and newer residential phases.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-white/20">
                   <a
@@ -735,7 +735,7 @@ export default function App() {
                     onClick={(e) => { e.preventDefault(); navigate("/buy-property-al-maryah-island"); }}
                     className="flex items-center justify-between py-5 px-6 sm:px-10 bg-transparent text-white font-semibold text-xs tracking-[0.25em] uppercase hover:bg-white hover:text-gray-900 transition-colors cursor-pointer border-r border-white/10"
                   >
-                    <span>AL MARYAH ISLAND HOMES FOR SALE</span>
+                    <span>EXPLORE AL MARYAH ISLAND PROPERTIES</span>
                     <ChevronRight size={16} />
                   </a>
                   <a
