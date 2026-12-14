@@ -111,7 +111,7 @@ export default function ContactPage({ onShowCallback }: ContactPageProps) {
                     <Phone size={16} className="text-[#C9A96E] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-gray-900">Direct Advising Line</p>
-                      <p className="hover:text-[#C9A96E] transition-colors font-mono font-medium">+971 55 422 6593</p>
+                      <p><a href="tel:+971554226593" className="hover:text-[#C9A96E] transition-colors font-mono font-medium">+971 55 422 6593</a></p>
                       <p className="text-[10px] text-gray-400">Mo – Sa (09:00 – 18:00 GST)</p>
                     </div>
                   </div>
@@ -234,6 +234,9 @@ export default function ContactPage({ onShowCallback }: ContactPageProps) {
                       >
                         <option value="Investment Allocation">Investment Allocation</option>
                         <option value="Jumeirah Residences Info">Jumeirah Residences Info</option>
+                        <option value="W Residences Info">W Residences Info</option>
+                        <option value="Al Maryah Vista Info">Al Maryah Vista Info</option>
+                        <option value="Al Maryah Vista 2 Info">Al Maryah Vista 2 Info</option>
                         <option value="Al Maryah Island Custom Plots">Al Maryah Island Custom Plots</option>
                         <option value="Golden Visa Program coordination">Golden Visa Program coordination</option>
                         <option value="Off-market Private Penthouse Desk">Off-market Private Penthouse Desk</option>

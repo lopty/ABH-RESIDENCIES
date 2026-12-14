@@ -222,7 +222,7 @@ export default function App() {
 
     // ── Per-route SEO data ─────────────────────────────────────────────────
     if (path === "/") {
-      title = "AD Residences | Luxury Real Estate Abu Dhabi – Jumeirah Residences Al Maryah Island";
+      title = "AD Residences | Al Maryah Island Property Advisory, Abu Dhabi";
       description = "AD Residences is Abu Dhabi's premium real estate gateway. Jumeirah Residences Al Maryah Island — branded waterfront residences, Golden Visa–eligible, off-plan investment. Book a private briefing.";
       keywords = "luxury real estate Abu Dhabi, Jumeirah Residences Al Maryah Island, off-plan property Abu Dhabi 2026, Golden Visa property UAE, branded residences Abu Dhabi, buy apartment Abu Dhabi";
       schemas = [{
@@ -612,7 +612,7 @@ export default function App() {
             {[
               { label: "Buy", path: "/buy" },
               { label: "Projects", path: "/projects" },
-              { label: "Jumeirah", path: "/properties/jumeirah-residences" },
+              { label: "Jumeirah", path: "/jumeirah-residences-al-maryah-island" },
               { label: "Al Maryah", path: "/properties/al-maryah-island" },
               { label: "Blog", path: "/blog" },
               { label: "About", path: "/about" },
@@ -663,7 +663,7 @@ export default function App() {
                   <a href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }} className="text-left hover:text-[#C9A96E] py-1">Home Portal</a>
                   <a href="/buy" onClick={(e) => { e.preventDefault(); navigate("/buy"); }} className="text-left hover:text-[#C9A96E] py-1">Buy Collection</a>
                   <a href="/projects" onClick={(e) => { e.preventDefault(); navigate("/projects"); }} className="text-left hover:text-[#C9A96E] py-1">Projects</a>
-                  <a href="/properties/jumeirah-residences" onClick={(e) => { e.preventDefault(); navigate("/properties/jumeirah-residences"); }} className="text-left hover:text-[#C9A96E] py-1">Jumeirah Residences</a>
+                  <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-left hover:text-[#C9A96E] py-1">Jumeirah Residences</a>
                   <a href="/properties/al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/properties/al-maryah-island"); }} className="text-left hover:text-[#C9A96E] py-1">Al Maryah Guide</a>
                   <a href="/blog" onClick={(e) => { e.preventDefault(); navigate("/blog"); }} className="text-left hover:text-[#C9A96E] py-1">Advisor Blogs</a>
                   <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} className="text-left hover:text-[#C9A96E] py-1">Our Story</a>
@@ -701,7 +701,8 @@ export default function App() {
         )}
         {currentPath !== "/admin" && currentPath === "/" && (
           <div>
-            {/* 1. Hero — background anchored from top (cuts bottom), logo overlaid */}
+            {/* 1. Hero */}
+            <h1 className="sr-only">AD Residences: Al Maryah Island property advisory in Abu Dhabi</h1>
             <section className="relative h-screen overflow-hidden">
               {/* Background photo: top anchored, never crops the dome */}
               <img
@@ -802,7 +803,14 @@ export default function App() {
               </div>
             </section>
 
-            {/* 3. Featured Marquee Projects (Jumeirah Residences + Al Maryah Island) */}
+                        <section className="bg-white py-10 border-b border-[#EAE6DF]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm leading-relaxed text-gray-600 font-light space-y-3">
+                <p>Buyers comparing branded off-plan homes near ADGM can review <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">Jumeirah Residences Al Maryah Island</a> for Emirates Developments apartments and penthouses, or <a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">W Residences Al Maryah Island</a> for Taraf and W Hotels branded homes.</p>
+                <p>For a completed building with resale availability, see <a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">ready apartments at Al Maryah Vista</a>, and for the off-plan second phase compare <a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">Al Maryah Vista 2 off-plan homes</a> by Reportage Properties.</p>
+              </div>
+            </section>
+
+{/* 3. Featured Marquee Projects (Jumeirah Residences + Al Maryah Island) */}
             <section className="py-20 bg-white">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16 space-y-3">
@@ -1143,6 +1151,9 @@ export default function App() {
                           >
                             <option value="">Choose Project</option>
                             <option value="Jumeirah Residences Selection">Jumeirah Residences</option>
+                            <option value="W Residences Selection">W Residences</option>
+                            <option value="Al Maryah Vista Selection">Al Maryah Vista</option>
+                            <option value="Al Maryah Vista 2 Selection">Al Maryah Vista 2</option>
                             <option value="Al Maryah Island Canal Plots">Al Maryah Island General</option>
                             <option value="Saadiyat Cultural Villas">Saadiyat Island</option>
                             <option value="Off-market Private Penthouse Desk">Private Off-market Desk</option>
@@ -1344,7 +1355,7 @@ export default function App() {
                 <a href="/guides" onClick={(e) => { e.preventDefault(); navigate("/guides"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buying Guides</a>
                 <a href="/projects/off-plan" onClick={(e) => { e.preventDefault(); navigate("/projects/off-plan"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Off-Plan Projects</a>
                 <a href="/projects/branded" onClick={(e) => { e.preventDefault(); navigate("/projects/branded"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Branded Residences</a>
-                <a href="/properties/jumeirah-residences" onClick={(e) => { e.preventDefault(); navigate("/properties/jumeirah-residences"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Jumeirah Residences</a>
+                <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Jumeirah Residences</a>
                 <a href="/properties/al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/properties/al-maryah-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Al Maryah Guide</a>
                 <a href="/blog" onClick={(e) => { e.preventDefault(); navigate("/blog"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Market Blog</a>
               </div>
@@ -1385,6 +1396,7 @@ export default function App() {
                 <p>Tamouh Tower, Al Reem Island, Floor 7</p>
                 <p>Abu Dhabi, United Arab Emirates</p>
                 <p>PO BOX 38761</p>
+                <p><a href="tel:+971554226593" className="hover:text-[#C9A96E]">+971 55 422 6593</a></p>
                 <a href="/contact" onClick={(e) => { e.preventDefault(); navigate("/contact"); }} className="text-[#C9A96E] hover:underline cursor-pointer block pt-1">Find us on visual maps →</a>
               </div>
             </div>
