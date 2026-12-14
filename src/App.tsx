@@ -222,8 +222,8 @@ export default function App() {
 
     // ── Per-route SEO data ─────────────────────────────────────────────────
     if (path === "/") {
-      title = "AD Residences | Al Maryah Island Property Advisory, Abu Dhabi";
-      description = "AD Residences is Abu Dhabi's premium real estate gateway. Jumeirah Residences Al Maryah Island — branded waterfront residences, Golden Visa–eligible, off-plan investment. Book a private briefing.";
+      title = "Al Maryah Island Homes for Sale | AD Residences Advisory Abu Dhabi";
+      description = "Branded and ready homes for sale on Al Maryah Island, Abu Dhabi, near ADGM. Compare Jumeirah, W Residences and Al Maryah Vista with AD Residences. Enquire.";
       keywords = "luxury real estate Abu Dhabi, Jumeirah Residences Al Maryah Island, off-plan property Abu Dhabi 2026, Golden Visa property UAE, branded residences Abu Dhabi, buy apartment Abu Dhabi";
       schemas = [{
         "@context": "https://schema.org",
@@ -702,12 +702,12 @@ export default function App() {
         {currentPath !== "/admin" && currentPath === "/" && (
           <div>
             {/* 1. Hero */}
-            <h1 className="sr-only">AD Residences: Al Maryah Island property advisory in Abu Dhabi</h1>
+            <h1 className="sr-only">Al Maryah Island Homes for Sale: Branded and Ready Residences in Abu Dhabi</h1>
             <section className="relative h-screen overflow-hidden">
               {/* Background photo: top anchored, never crops the dome */}
               <img
                 src="/jumeirah-hero.png"
-                alt="Jumeirah Residences Al Maryah Island Abu Dhabi"
+                alt="Jumeirah Residences branded tower on Al Maryah Island, Abu Dhabi waterfront near ADGM"
                 className="absolute inset-0 w-full h-full object-cover object-top"
               />
               {/* Dark gradient at bottom for CTA legibility */}
@@ -815,7 +815,7 @@ export default function App() {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16 space-y-3">
                   <span className="text-[#C9A96E] text-xs font-semibold tracking-[0.4em] uppercase block">FLAGSHIP MASTER ARCHITECTURES</span>
-                  <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#1A1A1A] tracking-tight">Featured Capital Ventures</h2>
+                  <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#1A1A1A] tracking-tight">Branded and Ready Homes for Sale on Al Maryah Island</h2>
                   <p className="text-xs sm:text-sm text-gray-500 max-w-lg mx-auto leading-relaxed font-light">
                     An inside view of the target properties positioning capital yields, sovereign legal protections and Golden Residences for buyers.
                   </p>
@@ -942,7 +942,7 @@ export default function App() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
                   <div>
                     <span className="text-xs font-semibold text-[#C9A96E] tracking-[0.4em] uppercase block mb-2">CURATED SELECTIONS</span>
-                    <h2 className="font-serif text-3xl sm:text-5xl font-light text-slate-850">Outstanding Residences</h2>
+                    <h2 className="font-serif text-3xl sm:text-5xl font-light text-slate-850">Al Maryah Island Residences: Ready and Off-Plan Homes</h2>
                   </div>
                   <button 
                     onClick={() => navigate("/buy")}
