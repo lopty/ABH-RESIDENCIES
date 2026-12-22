@@ -678,3 +678,21 @@ export const projectPages: SeoPageData[] = [
   ...unitPages,
   ...listPages,
 ];
+
+// ---------------------------------------------------------------- internal linking, Batch 2
+// Supplementary sibling and parent links from the three generated money pages,
+// inserted after the first section under headings naming the subtopic each
+// target covers. Same SeoSection rendering and typography as every section.
+const addProjectSections = (slug: string, sections: { heading: string; body: string }[]) => {
+  const page = projectPages.find((x) => x.slug === slug);
+  if (page) page.sections.splice(1, 0, ...sections);
+};
+addProjectSections("projects/w-residences-al-maryah-island", [
+  { heading: "Branded alternatives on Al Maryah Island", body: "Against the W flag and its operator model, [the Jumeirah Residences alternative](/jumeirah-residences-al-maryah-island) changes the service charge, amenity and resale liquidity calculation for buyers. Before choosing between hotel flags, read [our branded residences guide for Al Maryah](/guides/branded-residences-al-maryah-island-guide) on operator standards, service charges, escrow protection and Golden Visa threshold fit." },
+]);
+addProjectSections("projects/al-maryah-vista", [
+  { heading: "The newer phase and the wider island", body: "Buyers flexible on timing should weigh [the newer Al Maryah Vista 2 phase](/projects/al-maryah-vista-2) for staged SPA payments, escrow cover and handover dates against ready occupation today. For island context beyond one building, our [Al Maryah Island property overview](/properties/al-maryah-island) maps ADGM, The Galleria, Cleveland Clinic, freehold zones and competing ready and off-plan projects." },
+]);
+addProjectSections("projects/al-maryah-vista-2", [
+  { heading: "Ready alternative and off-plan buying", body: "If waiting for handover does not suit your move, [ready units in Al Maryah Vista](/projects/al-maryah-vista) offer completed freehold title, known service charges and immediate leasing near ADGM. For escrow checks, SPA red flags and payment milestone planning, [buying off-plan on Al Maryah Island](/buy-off-plan-property-al-maryah-island) explains the process across ADGM freehold projects and developers." },
+]);
