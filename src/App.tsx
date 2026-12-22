@@ -1421,11 +1421,9 @@ export default function App() {
                 <a href="/projects" onClick={(e) => { e.preventDefault(); navigate("/projects"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Property Projects</a>
                 <a href="/buy-property-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/buy-property-al-maryah-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buy in Al Maryah Island</a>
                 <a href="/buy-property-al-reem-island" onClick={(e) => { e.preventDefault(); navigate("/buy-property-al-reem-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buy in Al Reem Island</a>
-                <a href="/buy-home-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/buy-home-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buy a Home in Abu Dhabi</a>
                 <a href="/guides" onClick={(e) => { e.preventDefault(); navigate("/guides"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buying Guides</a>
                 <a href="/projects/off-plan" onClick={(e) => { e.preventDefault(); navigate("/projects/off-plan"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Off-Plan Projects</a>
                 <a href="/projects/branded" onClick={(e) => { e.preventDefault(); navigate("/projects/branded"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Branded Residences</a>
-                <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Jumeirah Residences</a>
                 <a href="/properties/al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/properties/al-maryah-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Al Maryah Guide</a>
                 <a href="/blog" onClick={(e) => { e.preventDefault(); navigate("/blog"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Market Blog</a>
               </div>
@@ -1436,9 +1434,6 @@ export default function App() {
               <span className="text-[10px] font-bold text-[#C9A96E] uppercase tracking-widest block">Investor Guides</span>
               <div className="flex flex-col space-y-2 text-xs text-gray-300 font-light">
                 <a href="/golden-visa-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/golden-visa-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">UAE Golden Visa</a>
-                <a href="/off-plan-investment-guide-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/off-plan-investment-guide-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Off-Plan Guide</a>
-                <a href="/abu-dhabi-property-market-2026" onClick={(e) => { e.preventDefault(); navigate("/abu-dhabi-property-market-2026"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Market 2026</a>
-                <a href="/rental-yields-abu-dhabi-2026" onClick={(e) => { e.preventDefault(); navigate("/rental-yields-abu-dhabi-2026"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Rental Yields</a>
                 <a href="/how-to-buy-property-in-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/how-to-buy-property-in-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">How to Buy</a>
                 <a href="/freehold-areas-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/freehold-areas-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Freehold Zones</a>
               </div>
@@ -1448,14 +1443,8 @@ export default function App() {
             <div className="md:col-span-2 space-y-4">
               <span className="text-[10px] font-bold text-[#C9A96E] uppercase tracking-widest block">Area Guides</span>
               <div className="flex flex-col space-y-2 text-xs text-gray-300 font-light">
-                <a href="/al-maryah-island-real-estate" onClick={(e) => { e.preventDefault(); navigate("/al-maryah-island-real-estate"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Al Maryah Island</a>
-                <a href="/buy-property-adgm-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/buy-property-adgm-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">ADGM Property</a>
                 <a href="/saadiyat-island-property-guide" onClick={(e) => { e.preventDefault(); navigate("/saadiyat-island-property-guide"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Saadiyat Island</a>
-                <a href="/yas-island-real-estate" onClick={(e) => { e.preventDefault(); navigate("/yas-island-real-estate"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Yas Island</a>
-                <a href="/al-reem-island-apartments-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/al-reem-island-apartments-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Al Reem Island</a>
-                <a href="/best-investment-areas-abu-dhabi-2026" onClick={(e) => { e.preventDefault(); navigate("/best-investment-areas-abu-dhabi-2026"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Best Areas 2026</a>
                 <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">About Us</a>
-                <a href="/faq" onClick={(e) => { e.preventDefault(); navigate("/faq"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">FAQ Center</a>
               </div>
             </div>
 
