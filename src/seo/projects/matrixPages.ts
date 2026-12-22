@@ -455,6 +455,37 @@ for (const b of built) {
   ];
 }
 
+
+// ---------------------------------------------------------------- internal linking, Batch 1
+// Contextual annotation sentences linking the Al Maryah buying hubs to the four
+// money pages. Each sits in its own headed section, inserted after the first
+// section so it stays early on the page, under a heading that names the
+// subtopic the target covers. Anchors use markdown-style internal links,
+// rendered by renderInlineLinks in SeoPage.
+const addSections = (slug: string, sections: { heading: string; body: string }[]) => {
+  const page = built.find((b) => b.page.slug === slug)?.page;
+  if (page) page.sections.splice(1, 0, ...sections);
+};
+addSections("buy-property-al-maryah-island", [
+  {
+    heading: "Branded Residences on Al Maryah Island",
+    body: "Buyers weighing ADGM freehold title, SPA terms and service charge exposure often start with [branded residences at Jumeirah](/jumeirah-residences-al-maryah-island) before comparing resale stock near Cleveland Clinic and The Galleria. If hotel services matter more than resale depth for your family, [W branded apartments on Al Maryah](/projects/w-residences-al-maryah-island) deserve comparison on SPA terms, escrow cover and service charges.",
+  },
+  {
+    heading: "Ready and Off-Plan Homes on Al Maryah Island",
+    body: "Buyers avoiding construction risk often shortlist [ready Al Maryah Vista apartments](/projects/al-maryah-vista) for completed title, transparent service charges, resale comparables and rental demand from ADGM professionals. Staged payment buyers comparing escrow safety and handover dates should review [off-plan Al Maryah Vista 2 units](/projects/al-maryah-vista-2) against ready resale stock and branded alternatives nearby.",
+  },
+]);
+addSections("buy-branded-residence-al-maryah-island", [
+  { heading: "W Residences: Branded Homes on Al Maryah Island", body: "Before reserving any unit or paying a booking amount, buyers [buying into W Residences](/projects/w-residences-al-maryah-island) should verify SPA milestones, escrow details and service charge estimates." },
+]);
+addSections("buy-1-bedroom-apartment-al-maryah-island", [
+  { heading: "One Bedroom Homes at Al Maryah Vista", body: "For smaller tickets below Golden Visa threshold planning, [one bedroom options at Al Maryah Vista](/projects/al-maryah-vista) offer ready freehold stock with known service charges near ADGM offices." },
+]);
+addSections("buy-off-plan-property-al-maryah-island", [
+  { heading: "Al Maryah Vista 2: Off-Plan Payment Structure", body: "Before paying a booking amount, check the [Vista 2 off-plan payment structure](/projects/al-maryah-vista-2) against escrow rules, SPA cancellation terms, handover penalties and Golden Visa threshold eligibility." },
+]);
+
 export const matrixPages: SeoPageData[] = built.map((b) => b.page);
 
 // ---------------------------------------------------------------- link the new pages from the existing pillars and hubs
