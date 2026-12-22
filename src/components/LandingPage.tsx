@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle } from "lucide-react";
+import { renderInlineLinks } from "./renderInlineLinks";
 
 interface Section {
   heading: string;
@@ -53,7 +54,7 @@ export default function LandingPage({ headline, subheadline, heroImg, ctaLabel, 
                   {section.heading}
                 </h2>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  {section.body}
+                  {renderInlineLinks(section.body)}
                 </p>
               </div>
             </div>
