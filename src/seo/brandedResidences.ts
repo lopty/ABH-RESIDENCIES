@@ -93,7 +93,7 @@ export const brandedResidencePages: SeoPageData[] = [
       },
       {
         heading: "Key Differences Between Branded Residence Brands",
-        body: "Jumeirah Group: Middle Eastern heritage brand, Burj Al Arab cachet, excellent in-residence service delivery, strong regional recognition and corporate tenant appeal.\n\nSt. Regis / Marriott: Global scale (largest hotel company in the world), butler service standard, strong resale liquidity to Marriott Bonvoy loyalty programme members.\n\nFour Seasons: Ultra-premium positioning, highest price premium, smallest residential inventory globally (exclusivity), strongest appreciation track record.\n\nAman (regional/global): Smallest brand by property count, ultra-exclusive positioning, wellness focus, strong appeal to UHNW buyers who prioritise privacy over services.",
+        body: "Jumeirah Group: Middle Eastern heritage brand, Burj Al Arab cachet, excellent in-residence service delivery, strong regional recognition and corporate tenant appeal.\n\nSt. Regis / Marriott: Global scale (largest hotel company in the world), butler service standard, strong resale liquidity to Marriott Bonvoy loyalty programme members.\n\nFour Seasons: Ultra-premium positioning, highest price premium, smallest residential inventory globally (exclusivity), strongest appreciation track record.\n\nAman (regional/global): Smallest brand by property count, ultra-exclusive positioning, wellness focus, strong appeal to UHNW buyers who prioritise privacy over services. At the top end of Abu Dhabi branded stock, [Jumeirah versus Four Seasons Residences](/jumeirah-residences-vs-four-seasons-residences-abu-dhabi) separates ADGM ownership from Saadiyat beachfront stock on charges and handover.",
       },
     ],
     faq: [

@@ -473,7 +473,7 @@ addSections("buy-property-al-maryah-island", [
   },
   {
     heading: "Ready and Off-Plan Homes on Al Maryah Island",
-    body: "Buyers avoiding construction risk often shortlist [ready Al Maryah Vista apartments](/projects/al-maryah-vista) for completed title, transparent service charges, resale comparables and rental demand from ADGM professionals. Staged payment buyers comparing escrow safety and handover dates should review [off-plan Al Maryah Vista 2 units](/projects/al-maryah-vista-2) against ready resale stock and branded alternatives nearby.",
+    body: "Buyers avoiding construction risk often shortlist [ready Al Maryah Vista apartments](/projects/al-maryah-vista) for completed title, transparent service charges, resale comparables and rental demand from ADGM professionals. Staged payment buyers comparing escrow safety and handover dates should review [off-plan Al Maryah Vista 2 units](/projects/al-maryah-vista-2) against ready resale stock and branded alternatives nearby. Before shortlisting towers or booking viewings with any broker, check [Al Maryah Island property prices](/al-maryah-island-property-prices) for ready versus off-plan spreads and resale evidence.",
   },
 ]);
 addSections("buy-branded-residence-al-maryah-island", [
