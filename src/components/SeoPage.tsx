@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ChevronDown, ChevronUp, CheckCircle, ExternalLink } from "lucide-react";
 import { SeoPageData } from "../seo/types";
+import { renderInlineLinks } from "./renderInlineLinks";
 
 interface SeoPageProps {
   page: SeoPageData;
@@ -160,7 +161,7 @@ export default function SeoPage({ page, onCta }: SeoPageProps) {
                   {section.heading}
                 </h2>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                  {section.body}
+                  {renderInlineLinks(section.body)}
                 </p>
               </div>
             </div>

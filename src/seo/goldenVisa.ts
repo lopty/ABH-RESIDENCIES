@@ -32,7 +32,7 @@ export const goldenVisaPages: SeoPageData[] = [
       },
       {
         heading: "Golden Visa Benefits Beyond Residency",
-        body: "The Golden Visa confers significantly more than a residency stamp. Holders can open UAE bank accounts independently, sponsor domestic employees (maids, drivers) directly, register UAE businesses in their own name without local partner requirements in free zones, enrol children in UAE schools at resident rates, and access SEHA healthcare as a resident. There is no minimum stay requirement — you can be outside the UAE for extended periods without losing your visa status, unlike standard employment visas which lapse after 180 days abroad.",
+        body: "The Golden Visa confers significantly more than a residency stamp. Holders can open UAE bank accounts independently, sponsor domestic employees (maids, drivers) directly, register UAE businesses in their own name without local partner requirements in free zones, enrol children in UAE schools at resident rates, and access SEHA healthcare as a resident. There is no minimum stay requirement — you can be outside the UAE for extended periods without losing your visa status, unlike standard employment visas which lapse after 180 days abroad. Investors planning relocation should check [Golden Visa family sponsorship rules](/golden-visa-family-uae) alongside the AED 2 million property threshold, dependant eligibility and renewal conditions after resale.",
       },
       {
         heading: "Golden Visa for Retirees and Passive Investors",

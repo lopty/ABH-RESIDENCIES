@@ -81,7 +81,7 @@ export const brandedResidencePages: SeoPageData[] = [
     sections: [
       {
         heading: "1. Jumeirah Residences Al Maryah Island — #1 Overall",
-        body: "Brand: Jumeirah Group (operator of Burj Al Arab, Jumeirah Beach Hotel, 30+ global properties)\nLocation: Al Maryah Island — Abu Dhabi's premier financial and residential district\nUnit Types: 1–3 bedroom apartments, penthouses\nPrice Range: AED 2.8M – AED 30M+\nService Level: Full Jumeirah hotel-standard management\n\nWhy it ranks first: The combination of the most supply-constrained prime location in Abu Dhabi with the most internationally recognised Arab luxury hotel brand is unmatched in the emirate. Capital appreciation has been 12–18% year-on-year in recent cycles.",
+        body: "Brand: Jumeirah Group (operator of Burj Al Arab, Jumeirah Beach Hotel, 30+ global properties)\nLocation: Al Maryah Island — Abu Dhabi's premier financial and residential district\nUnit Types: 1–3 bedroom apartments, penthouses\nPrice Range: AED 2.8M – AED 30M+\nService Level: Full Jumeirah hotel-standard management\n\nWhy it ranks first: The combination of the most supply-constrained prime location in Abu Dhabi with the most internationally recognised Arab luxury hotel brand is unmatched in the emirate. Capital appreciation has been 12–18% year-on-year in recent cycles. Ranked for ADGM location, operator brand and freehold title quality, [see the full project profile](/jumeirah-residences-al-maryah-island) for floor plans, payment structure, service charge notes and handover context.",
       },
       {
         heading: "2. St. Regis Residences Saadiyat Island",
@@ -93,7 +93,7 @@ export const brandedResidencePages: SeoPageData[] = [
       },
       {
         heading: "Key Differences Between Branded Residence Brands",
-        body: "Jumeirah Group: Middle Eastern heritage brand, Burj Al Arab cachet, excellent in-residence service delivery, strong regional recognition and corporate tenant appeal.\n\nSt. Regis / Marriott: Global scale (largest hotel company in the world), butler service standard, strong resale liquidity to Marriott Bonvoy loyalty programme members.\n\nFour Seasons: Ultra-premium positioning, highest price premium, smallest residential inventory globally (exclusivity), strongest appreciation track record.\n\nAman (regional/global): Smallest brand by property count, ultra-exclusive positioning, wellness focus, strong appeal to UHNW buyers who prioritise privacy over services.",
+        body: "Jumeirah Group: Middle Eastern heritage brand, Burj Al Arab cachet, excellent in-residence service delivery, strong regional recognition and corporate tenant appeal.\n\nSt. Regis / Marriott: Global scale (largest hotel company in the world), butler service standard, strong resale liquidity to Marriott Bonvoy loyalty programme members.\n\nFour Seasons: Ultra-premium positioning, highest price premium, smallest residential inventory globally (exclusivity), strongest appreciation track record.\n\nAman (regional/global): Smallest brand by property count, ultra-exclusive positioning, wellness focus, strong appeal to UHNW buyers who prioritise privacy over services. At the top end of Abu Dhabi branded stock, [Jumeirah versus Four Seasons Residences](/jumeirah-residences-vs-four-seasons-residences-abu-dhabi) separates ADGM ownership from Saadiyat beachfront stock on charges and handover.",
       },
     ],
     faq: [

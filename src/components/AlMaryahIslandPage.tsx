@@ -87,6 +87,14 @@ export default function AlMaryahIslandPage({ onShowConsultation, onNavigate }: A
             </p>
 
             <div className="pt-6 border-t border-[#F8F6F2] space-y-4">
+              <h3 className="font-serif text-lg font-normal text-gray-900">Residential Projects on Al Maryah Island</h3>
+              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-light">Within the ADGM freehold zone near The Galleria, <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); onNavigate("/jumeirah-residences-al-maryah-island"); }} className="text-[#1C2B4A] font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Jumeirah Residences by AD Residences</a> is the branded option for buyers checking escrow, SPA milestones and Golden Visa eligibility.</p>
+              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-light">Steps from The Galleria and Cleveland Clinic Abu Dhabi, <a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); onNavigate("/projects/w-residences-al-maryah-island"); }} className="text-[#1C2B4A] font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">W Residences with AD Residences</a> covers the W flag option for ADGM freehold buyers comparing branded service levels.</p>
+              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-light">In the completed stock segment near Cleveland Clinic, <a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); onNavigate("/projects/al-maryah-vista"); }} className="text-[#1C2B4A] font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista via AD Residences</a> covers ready freehold units, service charge history and resale transfer steps.</p>
+              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-light">In the off-plan segment of the island, <a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); onNavigate("/projects/al-maryah-vista-2"); }} className="text-[#1C2B4A] font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista 2 with AD Residences</a> explains SPA structure, escrow safeguards, service charge expectations and ADGM freehold registration.</p>
+            </div>
+
+            <div className="pt-6 border-t border-[#F8F6F2] space-y-4">
               <h3 className="font-serif text-lg font-normal text-gray-900">Lifestyle Landmarks & Luxury</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {landmarks.map((l, idx) => (

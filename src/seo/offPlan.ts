@@ -178,7 +178,7 @@ export const offPlanPages: SeoPageData[] = [
       },
       {
         heading: "Recommendation by Buyer Type",
-        body: "Buy off-plan if:\n• You have a 3–5 year investment horizon\n• Cash flow allows staged payments without rental income offsetting costs\n• You want to spread payments over time rather than paying a lump sum\n• You are targeting a specific luxury project at launch pricing\n\nBuy ready if:\n• You want immediate rental income\n• You need the Golden Visa within months, not years\n• You prefer certainty — inspecting the actual unit before purchase\n• You have a shorter investment horizon (1–3 years)",
+        body: "Buy off-plan if:\n• You have a 3–5 year investment horizon\n• Cash flow allows staged payments without rental income offsetting costs\n• You want to spread payments over time rather than paying a lump sum\n• You are targeting a specific luxury project at launch pricing\n\nBuy ready if:\n• You want immediate rental income\n• You need the Golden Visa within months, not years\n• You prefer certainty — inspecting the actual unit before purchase\n• You have a shorter investment horizon (1–3 years) For this island and its ADGM freehold zone specifically, [off-plan versus ready on Al Maryah Island](/off-plan-vs-ready-property-al-maryah-island) weighs escrow protection, service charges and rental income.",
       },
     ],
     faq: [

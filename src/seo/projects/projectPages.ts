@@ -295,7 +295,7 @@ const listPages: SeoPageData[] = [
     subheadline: "Homes carrying a hotel or fashion brand, listed with their real locations and developers.",
     eyebrow: "Branded Residences",
     intro: "Branded residences are private homes managed to a hotel or luxury brand's standards. In Abu Dhabi they are spread across islands: Jumeirah and W on Al Maryah Island, Nobu, Mandarin Oriental and Four Seasons on Saadiyat, Waldorf Astoria and Elie Saab on Yas, and Hilton at Al Raha. Note that Waldorf Astoria Residences is on Yas Island, and Four Seasons Private Residences is on Saadiyat Beach.",
-    sections: [{ heading: "What a brand adds", body: "The brand sets service and maintenance standards and can support resale demand, and buyers usually pay a premium for it. Service charges are typically higher than in non-branded buildings, so compare total running costs, not only the purchase price." }],
+    sections: [{ heading: "W Residences on Al Maryah Island", body: "Listed among Abu Dhabi branded projects near ADGM, [view this branded project](/projects/w-residences-al-maryah-island) for W operator details, freehold status, payment plan structure and expected handover sequencing." }, { heading: "What a brand adds", body: "The brand sets service and maintenance standards and can support resale demand, and buyers usually pay a premium for it. Service charges are typically higher than in non-branded buildings, so compare total running costs, not only the purchase price." }],
     list: projects.filter((p) => p.branded),
     faq: [{ question: "Which branded residence is on Al Maryah Island?", answer: "Jumeirah Residences Al Maryah Island (Emirates Developments with Jumeirah) and W Residences Al Maryah Island (Taraf with W Hotels) are the two branded projects on the island in this directory." }],
     extra: [{ label: "Best Branded Residences in Abu Dhabi 2026", href: "/best-branded-residences-abu-dhabi-2026" }, { label: "Branded Residences Abu Dhabi", href: "/branded-residences-abu-dhabi" }],
@@ -678,3 +678,21 @@ export const projectPages: SeoPageData[] = [
   ...unitPages,
   ...listPages,
 ];
+
+// ---------------------------------------------------------------- internal linking, Batch 2
+// Supplementary sibling and parent links from the three generated money pages,
+// inserted after the first section under headings naming the subtopic each
+// target covers. Same SeoSection rendering and typography as every section.
+const addProjectSections = (slug: string, sections: { heading: string; body: string }[]) => {
+  const page = projectPages.find((x) => x.slug === slug);
+  if (page) page.sections.splice(1, 0, ...sections);
+};
+addProjectSections("projects/w-residences-al-maryah-island", [
+  { heading: "Branded alternatives on Al Maryah Island", body: "Against the W flag and its operator model, [the Jumeirah Residences alternative](/jumeirah-residences-al-maryah-island) changes the service charge, amenity and resale liquidity calculation for buyers. Before choosing between hotel flags, read [our branded residences guide for Al Maryah](/guides/branded-residences-al-maryah-island-guide) on operator standards, service charges, escrow protection and Golden Visa threshold fit." },
+]);
+addProjectSections("projects/al-maryah-vista", [
+  { heading: "The newer phase and the wider island", body: "Buyers flexible on timing should weigh [the newer Al Maryah Vista 2 phase](/projects/al-maryah-vista-2) for staged SPA payments, escrow cover and handover dates against ready occupation today. For island context beyond one building, our [Al Maryah Island property overview](/properties/al-maryah-island) maps ADGM, The Galleria, Cleveland Clinic, freehold zones and competing ready and off-plan projects." },
+]);
+addProjectSections("projects/al-maryah-vista-2", [
+  { heading: "Ready alternative and off-plan buying", body: "If waiting for handover does not suit your move, [ready units in Al Maryah Vista](/projects/al-maryah-vista) offer completed freehold title, known service charges and immediate leasing near ADGM. For escrow checks, SPA red flags and payment milestone planning, [buying off-plan on Al Maryah Island](/buy-off-plan-property-al-maryah-island) explains the process across ADGM freehold projects and developers." },
+]);

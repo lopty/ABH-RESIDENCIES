@@ -222,8 +222,8 @@ export default function App() {
 
     // ── Per-route SEO data ─────────────────────────────────────────────────
     if (path === "/") {
-      title = "AD Residences | Luxury Real Estate Abu Dhabi – Jumeirah Residences Al Maryah Island";
-      description = "AD Residences is Abu Dhabi's premium real estate gateway. Jumeirah Residences Al Maryah Island — branded waterfront residences, Golden Visa–eligible, off-plan investment. Book a private briefing.";
+      title = "Abu Dhabi Property Advisory & Branded Residences | AD Residences";
+      description = "AD Residences is a founder-led Abu Dhabi property advisory helping buyers compare branded, ready and off-plan homes, with a focus on Al Maryah Island. Enquire.";
       keywords = "luxury real estate Abu Dhabi, Jumeirah Residences Al Maryah Island, off-plan property Abu Dhabi 2026, Golden Visa property UAE, branded residences Abu Dhabi, buy apartment Abu Dhabi";
       schemas = [{
         "@context": "https://schema.org",
@@ -612,7 +612,7 @@ export default function App() {
             {[
               { label: "Buy", path: "/buy" },
               { label: "Projects", path: "/projects" },
-              { label: "Jumeirah", path: "/properties/jumeirah-residences" },
+              { label: "Jumeirah", path: "/jumeirah-residences-al-maryah-island" },
               { label: "Al Maryah", path: "/properties/al-maryah-island" },
               { label: "Blog", path: "/blog" },
               { label: "About", path: "/about" },
@@ -663,7 +663,7 @@ export default function App() {
                   <a href="/" onClick={(e) => { e.preventDefault(); navigate("/"); }} className="text-left hover:text-[#C9A96E] py-1">Home Portal</a>
                   <a href="/buy" onClick={(e) => { e.preventDefault(); navigate("/buy"); }} className="text-left hover:text-[#C9A96E] py-1">Buy Collection</a>
                   <a href="/projects" onClick={(e) => { e.preventDefault(); navigate("/projects"); }} className="text-left hover:text-[#C9A96E] py-1">Projects</a>
-                  <a href="/properties/jumeirah-residences" onClick={(e) => { e.preventDefault(); navigate("/properties/jumeirah-residences"); }} className="text-left hover:text-[#C9A96E] py-1">Jumeirah Residences</a>
+                  <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-left hover:text-[#C9A96E] py-1">Jumeirah Residences</a>
                   <a href="/properties/al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/properties/al-maryah-island"); }} className="text-left hover:text-[#C9A96E] py-1">Al Maryah Guide</a>
                   <a href="/blog" onClick={(e) => { e.preventDefault(); navigate("/blog"); }} className="text-left hover:text-[#C9A96E] py-1">Advisor Blogs</a>
                   <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} className="text-left hover:text-[#C9A96E] py-1">Our Story</a>
@@ -701,12 +701,12 @@ export default function App() {
         )}
         {currentPath !== "/admin" && currentPath === "/" && (
           <div>
-            {/* 1. Hero — background anchored from top (cuts bottom), logo overlaid */}
+            {/* 1. Hero */}
             <section className="relative h-screen overflow-hidden">
               {/* Background photo: top anchored, never crops the dome */}
               <img
                 src="/jumeirah-hero.png"
-                alt="Jumeirah Residences Al Maryah Island Abu Dhabi"
+                alt="Jumeirah Residences branded tower on Al Maryah Island, Abu Dhabi waterfront near ADGM"
                 className="absolute inset-0 w-full h-full object-cover object-top"
               />
               {/* Dark gradient at bottom for CTA legibility */}
@@ -722,23 +722,30 @@ export default function App() {
                 />
               </div>
 
-              {/* CTA buttons pinned to bottom */}
+              {/* Hero macro context: central entity, attributes, search intent */}
               <div className="absolute bottom-0 left-0 right-0 z-20">
+                <div className="px-6 sm:px-10 pb-5 text-white">
+                  <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#C9A96E]">AD RESIDENCES ADVISORY · ABU DHABI, UAE</p>
+                  <h1 className="mt-2 max-w-3xl font-serif text-2xl sm:text-4xl font-light leading-tight text-white">Abu Dhabi Property Advisory: Branded, Ready and Off-Plan Residences</h1>
+                  <p className="mt-3 max-w-2xl text-sm sm:text-base text-white/90">AD Residences is a founder-led property advisory in Abu Dhabi, helping buyers compare branded, ready and off-plan residences across the emirate&apos;s freehold islands, with a specialisation in Al Maryah Island near ADGM. Its featured developments are <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Jumeirah Residences</a> by Emirates Developments and <a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">W Residences</a> by Taraf, both branded and off-plan, <a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista</a> by Reportage Properties, completed and ready, and <a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="text-white font-semibold underline decoration-[#C9A96E] underline-offset-4 hover:text-[#C9A96E]">Al Maryah Vista 2</a>, the newer off-plan phase.</p>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-white/20">
-                  <button
-                    onClick={() => navigate("/buy")}
+                  <a
+                    href="/projects"
+                    onClick={(e) => { e.preventDefault(); navigate("/projects"); }}
                     className="flex items-center justify-between py-5 px-6 sm:px-10 bg-transparent text-white font-semibold text-xs tracking-[0.25em] uppercase hover:bg-white hover:text-gray-900 transition-colors cursor-pointer border-r border-white/10"
                   >
-                    <span>DISCOVER HOLDINGS</span>
+                    <span>EXPLORE ABU DHABI PROPERTIES</span>
                     <ChevronRight size={16} />
-                  </button>
-                  <button
-                    onClick={() => navigate("/contact")}
+                  </a>
+                  <a
+                    href="/contact"
+                    onClick={(e) => { e.preventDefault(); navigate("/contact"); }}
                     className="flex items-center justify-between py-5 px-6 sm:px-10 bg-[#1C2B4A]/90 text-white font-semibold text-xs tracking-[0.25em] uppercase hover:bg-[#131E33] transition-colors cursor-pointer"
                   >
-                    <span>VIP SPECIFICATION SUBMIT</span>
+                    <span>REQUEST A PROPERTY CONSULTATION</span>
                     <ArrowRight size={16} className="text-[#C9A96E]" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </section>
@@ -802,12 +809,19 @@ export default function App() {
               </div>
             </section>
 
-            {/* 3. Featured Marquee Projects (Jumeirah Residences + Al Maryah Island) */}
+                        <section className="bg-white py-10 border-b border-[#EAE6DF]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm leading-relaxed text-gray-600 font-light space-y-3">
+                <p>Buyers comparing branded off-plan homes near ADGM can review <a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">Jumeirah Residences Al Maryah Island</a> for Emirates Developments apartments and penthouses, or <a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">W Residences Al Maryah Island</a> for Taraf and W Hotels branded homes.</p>
+                <p>For a completed building with resale availability, see <a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">ready apartments at Al Maryah Vista</a>, and for the off-plan second phase compare <a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="text-[#1C2B4A] font-semibold hover:text-[#C9A96E]">Al Maryah Vista 2 off-plan homes</a> by Reportage Properties.</p>
+              </div>
+            </section>
+
+{/* 3. Featured Marquee Projects (Jumeirah Residences + Al Maryah Island) */}
             <section className="py-20 bg-white">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16 space-y-3">
                   <span className="text-[#C9A96E] text-xs font-semibold tracking-[0.4em] uppercase block">FLAGSHIP MASTER ARCHITECTURES</span>
-                  <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#1A1A1A] tracking-tight">Featured Capital Ventures</h2>
+                  <h2 className="font-serif text-3xl sm:text-5xl font-light text-[#1A1A1A] tracking-tight">Branded and Ready Homes for Sale on Al Maryah Island</h2>
                   <p className="text-xs sm:text-sm text-gray-500 max-w-lg mx-auto leading-relaxed font-light">
                     An inside view of the target properties positioning capital yields, sovereign legal protections and Golden Residences for buyers.
                   </p>
@@ -934,7 +948,7 @@ export default function App() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
                   <div>
                     <span className="text-xs font-semibold text-[#C9A96E] tracking-[0.4em] uppercase block mb-2">CURATED SELECTIONS</span>
-                    <h2 className="font-serif text-3xl sm:text-5xl font-light text-slate-850">Outstanding Residences</h2>
+                    <h2 className="font-serif text-3xl sm:text-5xl font-light text-slate-850">Al Maryah Island Residences: Ready and Off-Plan Homes</h2>
                   </div>
                   <button 
                     onClick={() => navigate("/buy")}
@@ -982,6 +996,52 @@ export default function App() {
                       </div>
                     </article>
                   ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 5b. EAV comparison module */}
+            <section className="py-20 bg-[#101828]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span className="text-xs font-semibold text-[#C9A96E] tracking-[0.4em] uppercase block mb-2">DEVELOPER AND PURCHASE STATUS</span>
+                <h2 className="font-serif text-3xl sm:text-5xl font-light text-white">Al Maryah Island Developments Compared by Developer and Status</h2>
+                <div className="mt-10 overflow-x-auto">
+                  <table className="w-full min-w-[640px] text-left text-sm">
+                    <thead>
+                      <tr className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#C9A96E]">
+                        <th className="pb-4 pr-4">Project</th>
+                        <th className="pb-4 pr-4">Developer</th>
+                        <th className="pb-4 pr-4">Status</th>
+                        <th className="pb-4">Category</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/jumeirah-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/jumeirah-residences-al-maryah-island"); }} className="font-semibold text-white hover:text-[#C9A96E]">Jumeirah Residences</a></td>
+                        <td className="py-4 pr-4 text-white/80">Emirates Developments</td>
+                        <td className="py-4 pr-4 text-white/80">Off-plan</td>
+                        <td className="py-4 text-white/80">Branded residence</td>
+                      </tr>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/projects/w-residences-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/projects/w-residences-al-maryah-island"); }} className="font-semibold text-white hover:text-[#C9A96E]">W Residences</a></td>
+                        <td className="py-4 pr-4 text-white/80">Taraf</td>
+                        <td className="py-4 pr-4 text-white/80">Off-plan</td>
+                        <td className="py-4 text-white/80">Branded residence</td>
+                      </tr>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/projects/al-maryah-vista" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista"); }} className="font-semibold text-white hover:text-[#C9A96E]">Al Maryah Vista</a></td>
+                        <td className="py-4 pr-4 text-white/80">Reportage Properties</td>
+                        <td className="py-4 pr-4 text-white/80">Completed and ready</td>
+                        <td className="py-4 text-white/80">Residential development</td>
+                      </tr>
+                      <tr className="border-t border-white/10">
+                        <td className="py-4 pr-4"><a href="/projects/al-maryah-vista-2" onClick={(e) => { e.preventDefault(); navigate("/projects/al-maryah-vista-2"); }} className="font-semibold text-white hover:text-[#C9A96E]">Al Maryah Vista 2</a></td>
+                        <td className="py-4 pr-4 text-white/80">Reportage Properties</td>
+                        <td className="py-4 pr-4 text-white/80">Off-plan</td>
+                        <td className="py-4 text-white/80">Residential development</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </section>
@@ -1042,6 +1102,23 @@ export default function App() {
                 <div className="space-y-0.5">
                   <cite className="not-italic text-[10px] font-bold tracking-widest uppercase text-slate-900 font-sans block">Sovereign Asset Trustee</cite>
                   <span className="text-[9px] text-[#C9A96E] uppercase tracking-wider block font-sans">GENEVA, SWITZERLAND</span>
+                </div>
+              </div>
+            </section>
+
+            {/* 7b. Founder source context */}
+            <section className="py-20 bg-[#F8F6F2] border-t border-[#EAE6DF]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                  <div className="md:col-span-4">
+                    <img src="/pranav-portrait.png" alt="Pranav Chaudhary, Founder of AD Residences in Abu Dhabi" className="w-full max-w-sm aspect-[4/5] object-cover border border-[#EAE6DF]" />
+                  </div>
+                  <div className="md:col-span-8">
+                    <span className="text-xs font-semibold text-[#C9A96E] tracking-[0.4em] uppercase block mb-2">FOUNDER AND LEAD ADVISER</span>
+                    <h2 className="font-serif text-3xl sm:text-5xl font-light text-slate-900">The Adviser Behind AD Residences</h2>
+                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-700">AD Residences is led by founder and lead adviser Pranav Chaudhary. Based in Abu Dhabi, Pranav focuses on selected residential developments across Abu Dhabi, with particular attention to Al Maryah Island and the ADGM area. The advisory helps buyers review project information and identify properties suited to their stated requirements.</p>
+                    <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} className="mt-6 inline-block text-xs font-bold tracking-widest uppercase text-[#1C2B4A] hover:text-[#C9A96E] border-b border-[#C9A96E] pb-0.5">Meet Pranav and learn about AD Residences</a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -1143,6 +1220,9 @@ export default function App() {
                           >
                             <option value="">Choose Project</option>
                             <option value="Jumeirah Residences Selection">Jumeirah Residences</option>
+                            <option value="W Residences Selection">W Residences</option>
+                            <option value="Al Maryah Vista Selection">Al Maryah Vista</option>
+                            <option value="Al Maryah Vista 2 Selection">Al Maryah Vista 2</option>
                             <option value="Al Maryah Island Canal Plots">Al Maryah Island General</option>
                             <option value="Saadiyat Cultural Villas">Saadiyat Island</option>
                             <option value="Off-market Private Penthouse Desk">Private Off-market Desk</option>
@@ -1278,6 +1358,7 @@ export default function App() {
             sections={[
               { heading: "Why Buy Off-Plan in Abu Dhabi?", body: "Off-plan purchases allow you to secure a property at today's price with a small upfront deposit — typically 10–20% — and pay the remainder across construction milestones. This means you benefit from capital appreciation throughout the build period while your capital outlay remains low. Abu Dhabi's off-plan market has delivered 15–30% price growth from launch to handover on premium projects in recent years." },
               { heading: "How Off-Plan Payment Plans Work", body: "A typical Abu Dhabi off-plan plan looks like: 10% on booking, 10% on SPA signing, then 40–60% spread across quarterly construction milestones, with 10–20% due on handover. Some developers offer post-handover payment plans extending 1–3 years beyond completion. AD Residences only recommends projects with escrow-protected payments registered with the Abu Dhabi Department of Municipalities and Transport." },
+              { heading: "Al Maryah Vista 2: Off-Plan on Al Maryah Island", body: "On Al Maryah Island specifically, [AD Residences on Al Maryah Vista 2](/projects/al-maryah-vista-2) covers ADGM freehold title, escrow protection and staged payments beside The Galleria and Cleveland Clinic." },
               { heading: "Jumeirah Residences: The Premier Off-Plan Opportunity", body: "Jumeirah Residences Al Maryah Island is the most anticipated off-plan branded residence in Abu Dhabi in 2026. Developed by Emirates Developments in partnership with Jumeirah, it brings the Jumeirah hospitality brand to the heart of Abu Dhabi's financial and luxury district." },
               { heading: "Off-Plan vs Ready Properties in Abu Dhabi", body: "Off-plan: lower entry price, higher upside potential, newer specification, flexible payment terms. Ready: immediate rental income, Golden Visa on day one, no construction risk. AD Residences advises a mixed strategy — off-plan for capital growth, ready for income generation — with Al Maryah Island assets anchoring both positions." },
               { heading: "Risks and How We Protect You", body: "All projects we recommend are by ADGM or Abu Dhabi government-backed developers with escrow accounts. We review SPA terms, construction timelines, and developer track record before making any recommendation. Our advisory is buyer-only: we do not act for developers, eliminating conflicts of interest." }
@@ -1295,7 +1376,7 @@ export default function App() {
             sections={[
               { heading: "What Are Branded Residences?", body: "Branded residences are privately owned apartments or villas managed by a luxury hotel brand — think Jumeirah, Four Seasons, Ritz-Carlton, or Rosewood. Owners enjoy hotel-calibre services (concierge, housekeeping, in-room dining, spa access) as part of their everyday residence. When not in residence, units can be placed in the hotel's rental pool, generating passive income." },
               { heading: "Why Branded Residences Command a Premium", body: "Global data shows branded residences command a 30–40% price premium over comparable non-branded assets in the same location. The brand provides quality assurance, ongoing maintenance standards, and a globally recognised identity that attracts premium tenants and resale buyers. In Abu Dhabi's market, this premium is reinforced by constrained supply: there are very few branded residence developments on the island." },
-              { heading: "Jumeirah Residences: Abu Dhabi's Flagship Branded Project", body: "Jumeirah Residences Al Maryah Island is the only Jumeirah-branded residence in Abu Dhabi. The Jumeirah Group — operator of the iconic Burj Al Arab — brings its ultra-luxury service standards directly to residential living. Residents enjoy five-star concierge, access to hotel facilities, and the assurance of the Jumeirah brand maintaining the building to the highest international standard." },
+              { heading: "Jumeirah Residences: Abu Dhabi's Flagship Branded Project", body: "Jumeirah Residences Al Maryah Island is the only Jumeirah-branded residence in Abu Dhabi. The Jumeirah Group — operator of the iconic Burj Al Arab — brings its ultra-luxury service standards directly to residential living. Residents enjoy five-star concierge, access to hotel facilities, and the assurance of the Jumeirah brand maintaining the building to the highest international standard. For Al Maryah specifically, our [AD Residences guide to Jumeirah Residences](/jumeirah-residences-al-maryah-island) explains freehold registration, escrow safeguards and service charges beside ADGM, Cleveland Clinic and The Galleria." },
               { heading: "Branded Residences as Investment Assets", body: "For investors, branded residences offer a premium tenant profile (senior executives, diplomats, high-net-worth individuals), stronger capital preservation, and easier resale liquidity. Al Maryah Island's corporate tenancy base — anchored by ADGM, major banks, and government entities — underpins the demand for premium branded accommodation." },
               { heading: "Comparing Branded Residence Projects in Abu Dhabi", body: "Abu Dhabi's branded residence landscape in 2026 includes Jumeirah Residences Al Maryah Island, W Residences on Al Maryah Island, Nobu, Mandarin Oriental and Four Seasons on Saadiyat Island, Waldorf Astoria and Elie Saab on Yas Island, and Hilton at Al Raha. Of these, Jumeirah Residences Al Maryah Island offers the strongest combination of financial district proximity, rental yield potential, and brand recognition." }
             ]}
@@ -1340,11 +1421,9 @@ export default function App() {
                 <a href="/projects" onClick={(e) => { e.preventDefault(); navigate("/projects"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Property Projects</a>
                 <a href="/buy-property-al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/buy-property-al-maryah-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buy in Al Maryah Island</a>
                 <a href="/buy-property-al-reem-island" onClick={(e) => { e.preventDefault(); navigate("/buy-property-al-reem-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buy in Al Reem Island</a>
-                <a href="/buy-home-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/buy-home-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buy a Home in Abu Dhabi</a>
                 <a href="/guides" onClick={(e) => { e.preventDefault(); navigate("/guides"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Buying Guides</a>
                 <a href="/projects/off-plan" onClick={(e) => { e.preventDefault(); navigate("/projects/off-plan"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Off-Plan Projects</a>
                 <a href="/projects/branded" onClick={(e) => { e.preventDefault(); navigate("/projects/branded"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Branded Residences</a>
-                <a href="/properties/jumeirah-residences" onClick={(e) => { e.preventDefault(); navigate("/properties/jumeirah-residences"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Jumeirah Residences</a>
                 <a href="/properties/al-maryah-island" onClick={(e) => { e.preventDefault(); navigate("/properties/al-maryah-island"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Al Maryah Guide</a>
                 <a href="/blog" onClick={(e) => { e.preventDefault(); navigate("/blog"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Market Blog</a>
               </div>
@@ -1355,9 +1434,6 @@ export default function App() {
               <span className="text-[10px] font-bold text-[#C9A96E] uppercase tracking-widest block">Investor Guides</span>
               <div className="flex flex-col space-y-2 text-xs text-gray-300 font-light">
                 <a href="/golden-visa-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/golden-visa-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">UAE Golden Visa</a>
-                <a href="/off-plan-investment-guide-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/off-plan-investment-guide-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Off-Plan Guide</a>
-                <a href="/abu-dhabi-property-market-2026" onClick={(e) => { e.preventDefault(); navigate("/abu-dhabi-property-market-2026"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Market 2026</a>
-                <a href="/rental-yields-abu-dhabi-2026" onClick={(e) => { e.preventDefault(); navigate("/rental-yields-abu-dhabi-2026"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Rental Yields</a>
                 <a href="/how-to-buy-property-in-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/how-to-buy-property-in-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">How to Buy</a>
                 <a href="/freehold-areas-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/freehold-areas-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Freehold Zones</a>
               </div>
@@ -1367,14 +1443,8 @@ export default function App() {
             <div className="md:col-span-2 space-y-4">
               <span className="text-[10px] font-bold text-[#C9A96E] uppercase tracking-widest block">Area Guides</span>
               <div className="flex flex-col space-y-2 text-xs text-gray-300 font-light">
-                <a href="/al-maryah-island-real-estate" onClick={(e) => { e.preventDefault(); navigate("/al-maryah-island-real-estate"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Al Maryah Island</a>
-                <a href="/buy-property-adgm-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/buy-property-adgm-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">ADGM Property</a>
                 <a href="/saadiyat-island-property-guide" onClick={(e) => { e.preventDefault(); navigate("/saadiyat-island-property-guide"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Saadiyat Island</a>
-                <a href="/yas-island-real-estate" onClick={(e) => { e.preventDefault(); navigate("/yas-island-real-estate"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Yas Island</a>
-                <a href="/al-reem-island-apartments-abu-dhabi" onClick={(e) => { e.preventDefault(); navigate("/al-reem-island-apartments-abu-dhabi"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Al Reem Island</a>
-                <a href="/best-investment-areas-abu-dhabi-2026" onClick={(e) => { e.preventDefault(); navigate("/best-investment-areas-abu-dhabi-2026"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">Best Areas 2026</a>
                 <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">About Us</a>
-                <a href="/faq" onClick={(e) => { e.preventDefault(); navigate("/faq"); }} className="text-left hover:text-[#C9A96E] cursor-pointer">FAQ Center</a>
               </div>
             </div>
 
@@ -1385,6 +1455,7 @@ export default function App() {
                 <p>Tamouh Tower, Al Reem Island, Floor 7</p>
                 <p>Abu Dhabi, United Arab Emirates</p>
                 <p>PO BOX 38761</p>
+                <p><a href="tel:+971554226593" className="hover:text-[#C9A96E]">+971 55 422 6593</a></p>
                 <a href="/contact" onClick={(e) => { e.preventDefault(); navigate("/contact"); }} className="text-[#C9A96E] hover:underline cursor-pointer block pt-1">Find us on visual maps →</a>
               </div>
             </div>
