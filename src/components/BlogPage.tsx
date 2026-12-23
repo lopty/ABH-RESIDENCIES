@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ArrowLeft, Clock, Calendar, User, Search, ChevronRight, ExternalLink, MessageCircle } from "lucide-react";
 import { blogPosts as staticPosts } from "../blogData";
+import { renderInlineLinks } from "./renderInlineLinks";
 
 interface BlogPageProps {
   onShowConsultation: () => void;
@@ -65,11 +66,11 @@ function renderContent(content: string) {
     <div className="space-y-5">
       {paras[0] && (
         <p className="font-medium text-[#1A1A1A] text-base sm:text-lg border-l-4 border-[#C9A96E] pl-6 py-1 bg-[#F8F6F2]/40">
-          {paras[0]}
+          {renderInlineLinks(paras[0])}
         </p>
       )}
       {paras.slice(1).map((p, i) => (
-        <p key={i} className="text-[15px] text-gray-700 leading-relaxed">{p}</p>
+        <p key={i} className="text-[15px] text-gray-700 leading-relaxed">{renderInlineLinks(p)}</p>
       ))}
     </div>
   );
