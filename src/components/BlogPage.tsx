@@ -25,6 +25,12 @@ interface UnifiedPost {
   author?: string;
   aiGenerated?: boolean;
   relatedLinks?: { label: string; href: string }[];
+  metaTitle?: string;
+  metaDescription?: string;
+  updated?: string;
+  tags?: string[];
+  faq?: { question: string; answer: string }[];
+  table?: { headers: string[]; rows: { cells: string[] }[] };
 }
 
 const WHATSAPP = "971554226593";
@@ -61,19 +67,56 @@ function renderContent(content: string) {
       />
     );
   }
+  // Plain-text posts support heading/list markers: "## ", "### ", "- ".
   const paras = content.split("\n\n").filter(Boolean);
-  return (
-    <div className="space-y-5">
-      {paras[0] && (
-        <p className="font-medium text-[#1A1A1A] text-base sm:text-lg border-l-4 border-[#C9A96E] pl-6 py-1 bg-[#F8F6F2]/40">
-          {renderInlineLinks(paras[0])}
+  const blocks: React.ReactNode[] = [];
+  let standfirstDone = false;
+  for (let i = 0; i < paras.length; i++) {
+    const p = paras[i];
+    if (p.startsWith("## ")) {
+      blocks.push(
+        <h2 key={i} className="font-serif text-xl sm:text-2xl font-semibold text-[#1C2B4A] mt-10 mb-4">
+          {renderInlineLinks(p.slice(3))}
+        </h2>
+      );
+    } else if (p.startsWith("### ")) {
+      blocks.push(
+        <h3 key={i} className="font-serif text-lg sm:text-xl font-semibold text-[#1C2B4A] mt-8 mb-3">
+          {renderInlineLinks(p.slice(4))}
+        </h3>
+      );
+    } else if (p.startsWith("- ")) {
+      const items: string[] = [];
+      while (i < paras.length && paras[i].startsWith("- ")) { items.push(paras[i].slice(2)); i++; }
+      i--;
+      blocks.push(
+        <ul key={i} className="list-disc pl-6 space-y-2 text-[15px] text-gray-700 leading-relaxed">
+          {items.map((item, j) => <li key={j}>{renderInlineLinks(item)}</li>)}
+        </ul>
+      );
+    } else if (!standfirstDone) {
+      standfirstDone = true;
+      blocks.push(
+        <p key={i} className="font-medium text-[#1A1A1A] text-base sm:text-lg border-l-4 border-[#C9A96E] pl-6 py-1 bg-[#F8F6F2]/40">
+          {renderInlineLinks(p)}
         </p>
-      )}
-      {paras.slice(1).map((p, i) => (
+      );
+    } else {
+      blocks.push(
         <p key={i} className="text-[15px] text-gray-700 leading-relaxed">{renderInlineLinks(p)}</p>
-      ))}
-    </div>
-  );
+      );
+    }
+  }
+  return <div className="space-y-5">{blocks}</div>;
+}
+
+function isoDate(display: string, fallback?: string): string {
+  if (fallback && /^\d{4}-\d{2}-\d{2}$/.test(fallback)) return fallback;
+  const months: Record<string, string> = { January: "01", February: "02", March: "03", April: "04", May: "05", June: "06", July: "07", August: "08", September: "09", October: "10", November: "11", December: "12" };
+  const m = display.match(/^([A-Za-z]+) (\d{1,2}), (\d{4})$/);
+  if (m && months[m[1]]) return `${m[3]}-${months[m[1]]}-${m[2].padStart(2, "0")}`;
+  if (/^\d{4}-\d{2}-\d{2}/.test(display)) return display.slice(0, 10);
+  return display;
 }
 
 export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }: BlogPageProps) {
@@ -125,6 +168,12 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
           isFromDB: false,
           author: p.author || "Pranav Chaudhary",
           relatedLinks: p.relatedLinks || [],
+          metaTitle: p.metaTitle,
+          metaDescription: p.metaDescription,
+          updated: p.updated,
+          tags: p.tags,
+          faq: p.faq,
+          table: p.table,
         }));
 
       const merged = [...dbPosts, ...staticNorm];
@@ -161,18 +210,35 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
       document.getElementById(schemaId)?.remove();
       return;
     }
-    document.title = `${activePost.title} | AD Residences`;
+    const pageTitle = `${activePost.metaTitle || activePost.title} | AD Residences`;
+    const pageDescription = activePost.metaDescription || activePost.summary;
+    const publishedIso = isoDate(activePost.date);
+    const modifiedIso = isoDate(activePost.date, activePost.updated);
+    document.title = pageTitle;
     const articleCanonical = SITE + '/blog/' + activePost.slug;
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
     canonical.href = articleCanonical;
-    for (const [property, content] of [['og:url', articleCanonical], ['og:title', activePost.title + ' | AD Residences'], ['og:description', activePost.summary]]) {
-      let tag = document.querySelector<HTMLMetaElement>('meta[property="' + property + '"]');
-      if (!tag) { tag = document.createElement('meta'); tag.setAttribute('property', property); document.head.appendChild(tag); }
+    const setMeta = (attr: string, key: string, content: string) => {
+      if (!content) return;
+      let tag = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      if (!tag) { tag = document.createElement('meta'); tag.setAttribute(attr, key); document.head.appendChild(tag); }
       tag.content = content;
-    }
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", activePost.summary);
+    };
+    setMeta('property', 'og:url', articleCanonical);
+    setMeta('property', 'og:title', pageTitle);
+    setMeta('property', 'og:description', pageDescription);
+    setMeta('property', 'og:type', 'article');
+    setMeta('property', 'og:image', activePost.image);
+    setMeta('property', 'article:published_time', publishedIso);
+    setMeta('property', 'article:modified_time', modifiedIso);
+    setMeta('property', 'article:section', activePost.category);
+    setMeta('name', 'description', pageDescription);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', pageTitle);
+    setMeta('name', 'twitter:description', pageDescription);
+    setMeta('name', 'twitter:image', activePost.image);
+    if (activePost.tags?.length) setMeta('name', 'keywords', activePost.tags.join(', '));
 
     let el = document.getElementById(schemaId);
     if (!el) {
@@ -181,25 +247,48 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
       el.setAttribute("type", "application/ld+json");
       document.head.appendChild(el);
     }
+    const isEditorial = !activePost.author || activePost.author.trim().toLowerCase() === "ad residences editorial";
+    const author = isEditorial
+      ? { "@type": "Organization", "@id": `${SITE}/#organization`, name: "AD Residences" }
+      : {
+          "@type": "Person",
+          name: activePost.author,
+          url: `${SITE}/about`,
+          worksFor: { "@id": `${SITE}/#organization` },
+        };
     el.textContent = JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Article",
-      headline: activePost.title,
-      description: activePost.summary,
-      image: activePost.image,
-      author: {
-        "@type": activePost.author === "AD Residences editorial" ? "Organization" : "Person",
-        name: activePost.author || "Pranav Chaudhary",
-        worksFor: { "@id": `${SITE}/#organization` },
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "AD Residences",
-        logo: { "@type": "ImageObject", url: `${SITE}/favicon.svg` },
-      },
-      datePublished: activePost.date,
-      dateModified: activePost.date,
-      mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}/blog/${activePost.slug}` },
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": `${articleCanonical}#article`,
+          headline: activePost.title,
+          description: pageDescription,
+          image: activePost.image,
+          author,
+          publisher: {
+            "@type": "Organization",
+            "@id": `${SITE}/#organization`,
+            name: "AD Residences",
+            logo: { "@type": "ImageObject", url: `${SITE}/favicon.svg` },
+          },
+          datePublished: publishedIso,
+          dateModified: modifiedIso,
+          inLanguage: "en-AE",
+          articleSection: activePost.category,
+          keywords: activePost.tags?.join(", "),
+          url: articleCanonical,
+          mainEntityOfPage: { "@type": "WebPage", "@id": articleCanonical },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+            { "@type": "ListItem", position: 3, name: activePost.title, item: articleCanonical },
+          ],
+        },
+      ],
     });
     return () => { document.getElementById(schemaId)?.remove(); };
   }, [activePost]);
@@ -254,6 +343,7 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
             <span className="flex items-center space-x-1"><Clock size={12} className="text-[#C9A96E]" /><span>{activePost.readTime}</span></span>
             <span>•</span>
             <span className="flex items-center space-x-1"><User size={12} className="text-[#C9A96E]" /><span>{activePost.author || "AD Residences Editorial"}</span></span>
+            {activePost.updated && (<><span>•</span><span>Updated {activePost.updated}</span></>)}
           </div>
 
           {activePost.image && (
@@ -272,6 +362,46 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
           <article className="mb-10 border-b border-[#EAE6DF] pb-10">
             {renderContent(activePost.content)}
           </article>
+
+          {activePost.table && (
+            <section className="mb-10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#1C2B4A] mb-4">Attributes to compare and verify</h2>
+              <div className="overflow-x-auto border border-[#EAE6DF]">
+                <table className="w-full text-left text-[15px] text-gray-700">
+                  <thead>
+                    <tr className="bg-[#F8F6F2]">
+                      {activePost.table.headers.map((h) => (
+                        <th key={h} className="px-4 py-3 font-semibold text-[#1C2B4A] border-b border-[#EAE6DF]">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {activePost.table.rows.map((row, i) => (
+                      <tr key={i} className="border-b border-[#EAE6DF] last:border-b-0">
+                        {row.cells.map((cell, j) => (
+                          <td key={j} className="px-4 py-3 align-top leading-relaxed">{renderInlineLinks(cell)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {activePost.faq && activePost.faq.length > 0 && (
+            <section className="mb-10">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#1C2B4A] mb-4">Frequently asked questions</h2>
+              <div className="space-y-6">
+                {activePost.faq.map((item) => (
+                  <div key={item.question}>
+                    <h3 className="font-serif text-lg font-semibold text-[#1C2B4A] mb-2">{item.question}</h3>
+                    <p className="text-[15px] text-gray-700 leading-relaxed">{renderInlineLinks(item.answer)}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {activePost.sourceUrl && (
             <div className="border border-[#EAE6DF] p-4 mb-8 flex items-start space-x-3">
