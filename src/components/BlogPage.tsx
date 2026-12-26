@@ -378,7 +378,7 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
                   <tbody>
                     {activePost.table.rows.map((row, i) => (
                       <tr key={i} className="border-b border-[#EAE6DF] last:border-b-0">
-                        {row.cells.map((cell, j) => (
+                        {(row.cells ?? (row as unknown as string[])).map((cell, j) => (
                           <td key={j} className="px-4 py-3 align-top leading-relaxed">{renderInlineLinks(cell)}</td>
                         ))}
                       </tr>
@@ -439,7 +439,7 @@ export default function BlogPage({ onShowConsultation, onNavigate, initialSlug }
             <h4 className="font-serif text-xl font-normal text-gray-950 border-b border-gray-100 pb-3">Further Reading</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {activePost.relatedLinks && activePost.relatedLinks.length > 0
-                ? activePost.relatedLinks.map((link) => (
+                ? activePost.relatedLinks.filter((link) => typeof link === 'object' && !!link.href).map((link) => (
                     <a key={link.href} href={link.href} onClick={(e) => { e.preventDefault(); onNavigate(link.href); }}
                       className="p-5 border border-[#EAE6DF] hover:border-[#C9A96E] bg-white text-left transition-all cursor-pointer space-y-2 block">
                       <h5 className="font-serif text-base font-normal text-gray-900 line-clamp-2 leading-snug">{link.label}</h5>
